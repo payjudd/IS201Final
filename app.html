@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Beauty Edit | Routine Builder</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f9f3ef;
+            color: #59443e;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background-color: #59443e;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #edcfd3;
+        }
+
+        header {
+            background-color: #edcfd3;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: clamp(36px, 7vw, 55px);
+            margin: 15px 0;
+        }
+
+        header p {
+            line-height: 1.6;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(89, 68, 62, 0.08);
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            color: #95636b;
+            font-size: 32px;
+        }
+
+        h3 {
+            font-family: Georgia, serif;
+            color: #95636b;
+            font-size: 24px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dec5c5;
+            border-radius: 8px;
+            background-color: #fcf8f6;
+            color: #59443e;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 8px;
+            background-color: #95636b;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #75474f;
+        }
+
+        .summary {
+            background-color: #f6e4e6;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee4e0;
+        }
+
+        .product small {
+            display: block;
+            color: #95636b;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .total {
+            background-color: #59443e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .total-price {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .tip {
+            background-color: #f9f3ef;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #75625b;
+        }
+
+        #results {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+            color: #95636b;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                margin: 20px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="scratch.html">Back to The Beauty Edit</a>
+    <a href="index.html">Professional Website</a>
+</nav>
+
+<header>
+    <div class="eyebrow">The Beauty Edit</div>
+    <h1>Find Your Beauty Routine</h1>
+    <p>A little self-care, personalized to you.<br>
+    Discover products that match your skin, style, and budget.</p>
+</header>
+
+<div class="container" id="quiz">
+
+    <h2>Let's Get to Know You</h2>
+
+    <div class="question">
+        <label for="skin">01. What is your skin type?</label>
+        <select id="skin">
+            <option value="dry">Dry</option>
+            <option value="oily">Oily</option>
+            <option value="combination">Combination</option>
+            <option value="normal">Normal</option>
+            <option value="sensitive">Sensitive</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="look">02. What is your makeup aesthetic?</label>
+        <select id="look">
+            <option value="clean">Clean Girl</option>
+            <option value="natural">Natural Everyday</option>
+            <option value="korean">Korean Glass Skin</option>
+            <option value="soft">Soft Glam</option>
+            <option value="full">Full Glam</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="finish">03. What makeup finish do you prefer?</label>
+        <select id="finish">
+            <option value="dewy">Dewy and Glowy</option>
+            <option value="matte">Matte and Blurred</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="budget">04. What is your beauty budget?</label>
+        <select id="budget">
+            <option value="affordable">Affordable / Drugstore</option>
+            <option value="midrange">Mid-Range</option>
+            <option value="luxury">Luxury</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label for="time">05. How much time do you have for makeup?</label>
+        <select id="time">
+            <option value="5">5 Minutes</option>
+            <option value="10">10 Minutes</option>
+            <option value="20">20+ Minutes</option>
+        </select>
+    </div>
+
+    <button onclick="generateRoutine()">
+        Generate My Beauty Routine
+    </button>
+
+</div>
+
+<div class="container" id="results">
+
+    <h2>Your Personalized Beauty Edit</h2>
+
+    <div class="summary" id="summary"></div>
+
+    <h3>01. Morning Skincare</h3>
+    <div id="morning"></div>
+
+    <h3>02. Makeup Routine</h3>
+    <div id="makeup"></div>
+
+    <h3>03. Nighttime Skincare</h3>
+    <div id="night"></div>
+
+    <div class="tip" id="personalTip"></div>
+
+    <div class="total">
+        Estimated Total Routine Cost
+        <div class="total-price" id="totalPrice"></div>
+        <div id="productCount"></div>
+    </div>
+
+    <p class="disclaimer">
+        Prices are approximate US dollar estimates, not live retailer
+        prices. Taxes and shipping are not included. Products used
+        in both morning and nighttime routines are counted only once.
+        You do not need to purchase products you already own.
+        Recommendations are for general beauty inspiration, not medical
+        advice. Check ingredients and patch test unfamiliar products.
+    </p>
+
+    <button onclick="retakeQuiz()">Retake the Quiz</button>
+
+</div>
+
+<footer>
+    The Beauty Edit | Created by Payton Judd &copy; 2026
+</footer>
+
+<script>
+
+    // Product recommendations and estimated prices by budget.
+
+    const products = {
+
+        affordable: {
+            gentleCleanser: ["CeraVe Hydrating Facial Cleanser", 15],
+            foamingCleanser: ["CeraVe Foaming Facial Cleanser", 15],
+            lightMoisturizer: ["CeraVe PM Facial Moisturizing Lotion", 18],
+            richMoisturizer: ["CeraVe Moisturizing Cream", 17],
+            sunscreen: ["e.l.f. Suntouchable Invisible Sunscreen SPF 35", 14],
+            remover: ["Garnier Micellar Cleansing Water", 10],
+            dewyBase: ["e.l.f. Halo Glow Skin Tint", 14],
+            matteBase: ["Maybelline Fit Me Matte + Poreless Foundation", 10],
+            concealer: ["e.l.f. Hydrating Camo Concealer", 8],
+            blush: ["e.l.f. Camo Liquid Blush", 7],
+            bronzer: ["Physicians Formula Butter Bronzer", 16],
+            mascara: ["Essence Lash Princess Mascara", 5],
+            brows: ["e.l.f. Wow Brow Gel", 5],
+            gloss: ["NYX Butter Gloss", 6],
+            tint: ["e.l.f. Glossy Lip Stain", 6],
+            lipstick: ["Maybelline SuperStay Matte Ink", 11],
+            powder: ["Maybelline Fit Me Loose Finishing Powder", 9],
+            highlighter: ["Wet n Wild MegaGlo Highlighting Powder", 6],
+            eyeshadow: ["e.l.f. Bite-Size Eyeshadow", 4],
+            eyeliner: ["NYX Epic Ink Liner", 10]
+        },
+
+        midrange: {
+            gentleCleanser: ["La Roche-Posay Toleriane Hydrating Gentle Cleanser", 19],
+            foamingCleanser: ["La Roche-Posay Toleriane Purifying Foaming Cleanser", 19],
+            lightMoisturizer: ["Byoma Moisturizing Gel Cream", 15],
+            richMoisturizer: ["First Aid Beauty Ultra Repair Cream", 38],
+            sunscreen: ["Beauty of Joseon Daily Relief Sunscreen SPF 40", 18],
+            remover: ["Clinique Take The Day Off Cleansing Balm", 38],
+            dewyBase: ["Tower 28 SunnyDays Skin Tint", 32],
+            matteBase: ["Fenty Beauty Pro Filt'r Soft Matte Foundation", 40],
+            concealer: ["Kosas Revealer Concealer", 30],
+            blush: ["Rare Beauty Soft Pinch Liquid Blush", 25],
+            bronzer: ["Rare Beauty Warm Wishes Bronzer Stick", 28],
+            mascara: ["Benefit Roller Lash Mascara", 29],
+            brows: ["Benefit Gimme Brow+", 28],
+            gloss: ["Tower 28 ShineOn Lip Jelly", 16],
+            tint: ["Rare Beauty Soft Pinch Tinted Lip Oil", 22],
+            lipstick: ["MAC MACximal Silky Matte Lipstick", 25],
+            powder: ["Kosas Cloud Set Setting Powder", 35],
+            highlighter: ["Rare Beauty Positive Light Silky Touch Highlighter", 27],
+            eyeshadow: ["ColourPop Eyeshadow Palette", 18],
+            eyeliner: ["Stila Stay All Day Waterproof Liquid Eyeliner", 24]
+        },
+
+        luxury: {
+            gentleCleanser: ["Fresh Soy Face Cleanser", 39],
+            foamingCleanser: ["Tatcha The Rice Wash", 40],
+            lightMoisturizer: ["Tatcha The Water Cream", 72],
+            richMoisturizer: ["Tatcha The Dewy Skin Cream", 72],
+            sunscreen: ["Supergoop Unseen Sunscreen SPF 40", 38],
+            remover: ["Tatcha The Camellia Cleansing Oil", 50],
+            dewyBase: ["NARS Light Reflecting Foundation", 55],
+            matteBase: ["NARS Soft Matte Complete Foundation", 45],
+            concealer: ["Hourglass Vanish Airbrush Concealer", 38],
+            blush: ["Dior Rosy Glow Blush", 42],
+            bronzer: ["Charlotte Tilbury Airbrush Bronzer", 58],
+            mascara: ["Lancôme Lash Idôle Mascara", 30],
+            brows: ["Dior Diorshow Brow Styler", 35],
+            gloss: ["Dior Addict Lip Maximizer", 40],
+            tint: ["Dior Addict Lip Tint", 40],
+            lipstick: ["Charlotte Tilbury Matte Revolution Lipstick", 35],
+            powder: ["Hourglass Veil Translucent Setting Powder", 49],
+            highlighter: ["Charlotte Tilbury Beauty Light Wand", 42],
+            eyeshadow: ["Charlotte Tilbury Luxury Eyeshadow Palette", 55],
+            eyeliner: ["Dior Diorshow On Stage Liner", 34]
+        }
+    };
+
+
+    function generateRoutine() {
+
+        // Read the user's quiz answers.
+
+        const skin = document.getElementById("skin").value;
+        const look = document.getElementById("look").value;
+        const finish = document.getElementById("finish").value;
+        const budget = document.getElementById("budget").value;
+        const time = Number(document.getElementById("time").value);
+
+        const p = products[budget];
+
+        // Customize skincare based on skin type.
+
+        const cleanser = skin === "oily"
+            ? "foamingCleanser"
+            : "gentleCleanser";
+
+        const moisturizer = skin === "dry" || skin === "sensitive"
+            ? "richMoisturizer"
+            : "lightMoisturizer";
+
+        const morning = [
+            ["Cleanser", cleanser],
+            ["Moisturizer", moisturizer],
+            ["Sunscreen", "sunscreen"]
+        ];
+
+        // Customize makeup based on finish and available time.
+
+        let makeup = [];
+
+        if (time >= 10) {
+            makeup.push([
+                "Base Makeup",
+                finish === "dewy" ? "dewyBase" : "matteBase"
+            ]);
+        }
+
+        makeup.push(["Concealer", "concealer"]);
+        makeup.push(["Blush", "blush"]);
+
+        if (time >= 10 && (look === "soft" || look === "full")) {
+            makeup.push(["Bronzer", "bronzer"]);
+        }
+
+        if (time >= 20) {
+            makeup.push(["Eyeshadow", "eyeshadow"]);
+
+            if (look === "full" || look === "soft") {
+                makeup.push(["Eyeliner", "eyeliner"]);
+            }
+        }
+
+        makeup.push(["Mascara", "mascara"]);
+
+        if (time >= 10) {
+            makeup.push(["Eyebrows", "brows"]);
+        }
+
+        if (look === "korean") {
+            makeup.push(["Lip Tint", "tint"]);
+        } else if (look === "full") {
+            makeup.push(["Lipstick", "lipstick"]);
+        } else {
+            makeup.push(["Lip Gloss", "gloss"]);
+        }
+
+        if (finish === "matte") {
+            makeup.push(["Setting Powder", "powder"]);
+        } else if (time >= 10) {
+            makeup.push(["Highlighter", "highlighter"]);
+        }
+
+        // Create a nighttime skincare routine.
+
+        const night = [
+            ["Remove Makeup", "remover"],
+            ["Cleanser", cleanser],
+            ["Moisturizer", moisturizer]
+        ];
+
+        // Display each product and its price.
+
+        function displayProducts(items, elementId) {
+
+            document.getElementById(elementId).innerHTML =
+                items.map(item => `
+                    <div class="product">
+                        <div>
+                            <small>${item[0]}</small>
+                            ${p[item[1]][0]}
+                        </div>
+                        <div class="price">
+                            $${p[item[1]][1].toFixed(2)}
+                        </div>
+                    </div>
+                `).join("");
+        }
+
+        displayProducts(morning, "morning");
+        displayProducts(makeup, "makeup");
+        displayProducts(night, "night");
+
+        // Calculate total cost without counting products twice.
+
+        const allItems = [...morning, ...makeup, ...night];
+
+        const uniqueProducts = new Set(
+            allItems.map(item => item[1])
+        );
+
+        let total = 0;
+
+        uniqueProducts.forEach(key => {
+            total += p[key][1];
+        });
+
+        document.getElementById("totalPrice").textContent =
+            "$" + total.toFixed(2);
+
+        document.getElementById("productCount").textContent =
+            uniqueProducts.size + " unique products";
+
+        // Display personalized beauty tips.
+
+        const skinTips = {
+            dry: "Focus on hydration and avoid over-powdering areas that tend to become dry.",
+            oily: "Use lightweight skincare and apply setting powder only where you need shine control.",
+            combination: "Hydrate your cheeks and adjust shine control around your T-zone.",
+            normal: "Keep your skincare routine simple and consistent.",
+            sensitive: "Prioritize gentle, fragrance-free formulas. Check ingredients and patch test each new product."
+        };
+
+        const lookTips = {
+            clean: "Keep your base light, brush your brows upward, and blend cream products for a fresh finish.",
+            natural: "Use light layers of makeup to enhance your natural features.",
+            korean: "Try softly blended blush, a gradient lip tint, and subtle radiance.",
+            soft: "Use neutral tones, blended bronzer, and softly defined eyes.",
+            full: "Build coverage gradually and focus on defined eyes and a polished lip."
+        };
+
+        const finishTip = finish === "dewy"
+            ? "For a dewy finish, concentrate glow on the high points of your face."
+            : "For a matte finish, use a light layer of powder rather than applying too much at once.";
+
+        document.getElementById("personalTip").innerHTML =
+            "<strong>Your Personalized Beauty Tips</strong><br><br>" +
+            skinTips[skin] + "<br><br>" +
+            lookTips[look] + "<br><br>" +
+            finishTip;
+
+        // Show the user's selected preferences.
+
+        function selectedText(id) {
+            const select = document.getElementById(id);
+            return select.options[select.selectedIndex].text;
+        }
+
+        document.getElementById("summary").innerHTML =
+            "<strong>" + selectedText("look") + "</strong><br>" +
+            selectedText("skin") + " Skin &bull; " +
+            selectedText("finish") + "<br>" +
+            selectedText("budget") + " &bull; " +
+            selectedText("time");
+
+        // Reveal the finished routine.
+
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("results").style.display = "block";
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+
+    function retakeQuiz() {
+
+        document.getElementById("results").style.display = "none";
+        document.getElementById("quiz").style.display = "block";
+
+        document.getElementById("quiz").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+</script>
+
+</body>
+</html>
